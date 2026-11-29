@@ -21,21 +21,20 @@
 // }
 // format();
 
-// //Q4
-// function ext() {
-//   const path = require("node:path");
-//   __filename = "/docs/readme.md";
-//   console.log(path.extname(__filename));
-// }
-// ext();
+// Q4
+function ext(filePath) {
+  const path = require("node:path");
+  return path.extname(filePath);
+}
+console.log(ext("/docs/readme.md"));
 
-// //Q5
-// function parses() {
-//   const path = require("node:path");
-//   __filename = "/home/app/main.js";
-//   console.log(path.parse(__filename));
-// }
-// parses();
+//Q5;
+function parses(filepath) {
+  const path = require("node:path");
+  const { name, ext } = path.parse(filepath);
+  return { Name: name, Ext: ext };
+}
+console.log(parses("/home/app/main.js"));
 
 // //Q6
 // function absolute() {
@@ -53,12 +52,11 @@
 // join();
 
 // //Q8
-// function res() {
+// function res(pathRel) {
 //   const path = require("node:path");
-//   pathRel = "./index.js";
 //   console.log(path.resolve(pathRel));
 // }
-// res();
+// res("./index.js");
 
 // //Q9
 // function folder() {
@@ -106,16 +104,13 @@
 // });
 // event.emit("Login", "mohamed");
 
-////Q14
-// const fs = require("node:fs");
-// const path = require("node:path");
-// const readFilePath = path.resolve("Assignment_2/notes.txt");
-// fs.readFile(readFilePath, "utf-8", (err, data) => {
-//   console.log(data);
-//   if (err) {
-//     console.log(err);
-//   }
-// });
+// //Q14
+// function readFile(filePath) {
+//   const fs = require("node:fs");
+//   const content = fs.readFileSync(filePath, "utf-8");
+//   console.log(`the file content => '${content}'`);
+// }
+// readFile("./notes.txt");
 
 ////Q15
 // const fs = require("node:fs");
